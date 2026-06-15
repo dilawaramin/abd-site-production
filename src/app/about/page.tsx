@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
-import { Button, Card, Heading, Text } from "@radix-ui/themes";
+import { Button, Heading, Text } from "@radix-ui/themes";
+import Image from "next/image";
 import Link from "next/link";
 import {
   aboutHighlights,
@@ -14,21 +15,48 @@ export const metadata: Metadata = {
   title: "About",
 };
 
+const aboutPhotos = [
+  {
+    alt: "Hospital bed and care equipment in a clinical room",
+    src: "/about/where-we-show-up.jpg",
+  },
+  {
+    alt: "Blue mobility scooter parked outside a brick building",
+    src: "/about/what-we-focus-on.jpg",
+  },
+  {
+    alt: "Blood pressure monitor and diagnostic medical supplies",
+    src: "/about/why-people-call-us.jpg",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
-    <main className={styles.page}>
-      <header className={styles.subpageHero}>
-        <Heading as="h1" className={styles.subpageTitle} size="8">
-          Practical service with a care-first mindset
-        </Heading>
-        <Text as="p" className={styles.heroText} size="4">
-          Mobility HQ is built around responsiveness, trust, and helping people
-          keep their equipment working when independence depends on it.
-        </Text>
+    <main className={`${styles.page} ${styles.aboutPage}`}>
+      <header className={styles.aboutHero}>
+        <div className={styles.aboutHeroCopy}>
+          <span className={styles.sectionEyebrow}>About Mobility HQ</span>
+          <Heading as="h1" className={styles.aboutHeroTitle} size="8">
+            Practical service with a care-first mindset
+          </Heading>
+          <Text as="p" className={styles.aboutHeroText} size="4">
+            Mobility HQ is built around responsiveness, trust, and helping people
+            keep their equipment working when independence depends on it.
+          </Text>
+        </div>
+
+        <dl className={styles.aboutHeroFacts} aria-label="Mobility HQ at a glance">
+          {trustItems.map((item) => (
+            <div className={styles.aboutHeroFact} key={item.label}>
+              <dt className={styles.factLabel}>{item.label}</dt>
+              <dd className={styles.factValue}>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
 
-      <section className={styles.copyLayout}>
-        <Card className={styles.storyCard}>
+      <section className={styles.aboutStorySection}>
+        <div className={styles.storyCard}>
           <span className={styles.sectionEyebrow}>Our story</span>
           <Heading as="h2" className={styles.splitTitle} size="6">
             Experience that stays close to the real-life use case
@@ -40,18 +68,18 @@ export default function AboutPage() {
               </Text>
             ))}
           </div>
-        </Card>
+        </div>
 
-        <div className={styles.stack}>
-          <Card className={styles.surfaceCard}>
+        <aside className={styles.aboutAside}>
+          <div className={styles.aboutAsideBlock}>
             <h3 className={styles.asideTitle}>Where we work</h3>
             <p className={styles.asideProse}>
               Long-term care, hospitals, private homes, and airports in the
               Greater Toronto Area and surrounding communities.
             </p>
-          </Card>
+          </div>
 
-          <Card className={styles.surfaceCard}>
+          <div className={styles.aboutAsideBlock}>
             <h3 className={styles.asideTitle}>At a glance</h3>
             <dl className={styles.factList}>
               {trustItems.map((item) => (
@@ -61,11 +89,11 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-          </Card>
-        </div>
+          </div>
+        </aside>
       </section>
 
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.aboutShowSection}`}>
         <div className={styles.sectionHeader}>
           <div>
             <span className={styles.sectionEyebrow}>What defines the business</span>
@@ -77,21 +105,30 @@ export default function AboutPage() {
         </div>
 
         <div className={styles.metricGrid}>
-          {aboutHighlights.map((item) => (
-            <Card className={styles.metricCard} key={item.title}>
+          {aboutHighlights.map((item, index) => (
+            <div className={styles.metricCard} key={item.title}>
+              <div className={styles.aboutMetricPhoto}>
+                <Image
+                  alt={aboutPhotos[index].alt}
+                  className={styles.aboutPhotoImage}
+                  fill
+                  sizes="(max-width: 720px) 100vw, 33vw"
+                  src={aboutPhotos[index].src}
+                />
+              </div>
               <Heading as="h3" className={styles.cardTitle} size="4">
                 {item.title}
               </Heading>
               <Text as="p" className={styles.metricDescription} size="3">
                 {item.description}
               </Text>
-            </Card>
+            </div>
           ))}
         </div>
       </section>
 
       <section className={styles.ctaSection} aria-label="Get in touch">
-        <div className={styles.ctaCard}>
+        <div className={`${styles.ctaCard} ${styles.aboutCtaCard}`}>
           <div className={styles.ctaText}>
             <h2 className={styles.ctaTitle}>Need support for equipment?</h2>
             <p className={styles.ctaSub}>

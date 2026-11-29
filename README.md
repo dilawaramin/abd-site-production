@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mobility HQ
 
-## Getting Started
+Next.js App Router site for on-site mobility equipment repairs, setup, and delivery across the Greater Toronto Area.
 
-First, run the development server:
+Run `npm install` and `npm run dev` for local development. Use `npm run lint` and `npm run build` to check changes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Service requests
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The contact page prepares an email draft when online delivery is unconfigured. For direct delivery, set the following server environment variables on the deployment:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `MHQ_RESEND_API_KEY` | Resend sending key. |
+| `MHQ_REQUEST_FROM` | Verified From identity, e.g. `Mobility HQ <requests@mhqcare.com>`. |
+| `MHQ_REQUEST_TO` | Optional staff inbox override. Defaults to the published contact address. |
+| `MHQ_CRM_WEBHOOK_URL` | Optional HTTPS endpoint for forwarding contact and scheduling fields after email delivery. Works with a webhook integration for HubSpot or another CRM. |
+| `MHQ_CRM_WEBHOOK_TOKEN` | Bearer token for the CRM endpoint. The endpoint should deduplicate using the supplied request ID. |
+| `NEXT_PUBLIC_MHQ_EMAIL` | Published contact address and confirmation reply address. Set this after the mailbox has been verified. |
+| `NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL` | Optional site-specific script URL from the Plausible installation snippet. Configure the `Call Tap` and `Service Request` goals. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The online form accepts one JPEG, PNG, or WebP up to 3 MB. A request goes to the service inbox first. An optional customer email receives a receipt without a promised response time. CRM forwarding excludes the photo and free-text notes. Verify the inbox, confirmation delivery, and any CRM forwarding with a test request before enabling them on the public site. Production hosting should redirect HTTP to HTTPS and apply rate limits to `POST /api/service-request`.
 
-## Learn More
+## Content and voice
 
-To learn more about Next.js, take a look at the following resources:
+Lead with on-site mobility equipment service, including evenings and weekends. Use plain, calm, specific language. Tell customers what information to share and what happens next. Use confirmed availability and business facts when updating copy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Service details and contact information live in `src/content/site.ts`. Equipment, service areas, audiences, FAQs, and illustrative work examples live in `src/content/guides.ts`. Photos under `public/home` and `public/about` are placeholders. Replace the references in `src/app/page.tsx`, `src/app/about/page.tsx`, and `src/content/guides.ts` when approved photos are available. Add reviews, names, certifications, insurance details, and references once verified and approved for publication.

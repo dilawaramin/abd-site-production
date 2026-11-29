@@ -1,121 +1,40 @@
-export const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact" },
-] as const;
+export const siteUrl = "https://mhqcare.com";
+export const positioning = "On-site mobility equipment service, including evenings and weekends";
 
 export const contactDetails = {
-  email: "mhq.care@gmail.com",
+  email: process.env.NEXT_PUBLIC_MHQ_EMAIL || "mhq.care@gmail.com",
   phones: [
-    {
-      label: "Main line",
-      display: "(647) 546-1110",
-      href: "tel:+16475461110",
-    },
-    {
-      label: "Secondary line",
-      display: "(647) 937-0002",
-      href: "tel:+16479370002",
-    },
+    { label: "Main line", display: "(647) 546-1110", href: "tel:+16475461110" },
+    { label: "Secondary line", display: "(647) 937-0002", href: "tel:+16479370002" },
   ],
-  area: "Greater Toronto Area and surrounding areas",
-  availability: "Available evenings, weekends, and holidays",
+  area: "Greater Toronto Area and nearby communities",
+  availability: "Evenings, weekends, and holidays",
 } as const;
 
-export const trustItems = [
+export const serviceCards = [
   {
-    label: "Experience",
-    value: "3+ years",
-    description:
-      "Hands-on experience specializing in mobility products across Southern Ontario.",
+    id: "repairs",
+    title: "Repairs & diagnostics",
+    description: "Find out what’s wrong and get help with brakes, batteries, wheels, motors, and other equipment parts.",
+    image: "/home/redesign/wheel-repair.png",
+    alt: "Illustration of a wheelchair wheel and wrench",
   },
   {
-    label: "Coverage",
-    value: "On-site support",
-    description:
-      "We diagnose, repair, assemble, and deliver across the GTA and nearby areas.",
+    id: "installation",
+    title: "Installation & setup",
+    description: "Get hospital beds, scooters, lift chairs, and bath and transfer aids assembled where you use them.",
+    image: "/home/redesign/adjustable-bed.png",
+    alt: "Illustration of an adjustable home care bed",
   },
   {
-    label: "Availability",
-    value: "After hours",
-    description:
-      "Evenings, weekends, and holidays are part of the service promise.",
-  },
-] as const;
-
-export const homeServiceCards = [
-  {
-    kicker: "Repairs",
-    title: "Diagnosis, reporting, and repair work",
-    description:
-      "From scooters to hospital beds, we diagnose issues, document damage, and complete repairs with clear communication.",
-    items: [
-      "Damage reports and assessments",
-      "Brake adjustments and replacements",
-      "Battery, tire, and motor work",
-    ],
-    href: "/services#repairs",
-  },
-  {
-    kicker: "Installation",
-    title: "Assembly and setup for essential equipment",
-    description:
-      "Hospital beds, scooters, walkers, chairs, and bathroom safety equipment—installed so it is safe to use every day.",
-    items: [
-      "Hospital beds and large equipment",
-      "Scooters, walkers, and chairs",
-      "Lift, bath, and transfer aids",
-    ],
-    href: "/services#installation",
-  },
-  {
-    kicker: "Delivery",
-    title: "Delivery and move-day support",
-    description:
-      "Delivery across the GTA and careful disassembly and reassembly when you are moving equipment you rely on.",
-    items: [
-      "Delivery for supported products",
-      "Disassembly and reassembly for moves",
-      "Careful handling of fragile equipment",
-    ],
-    href: "/services#delivery",
+    id: "delivery",
+    title: "Delivery & moves",
+    description: "Arrange delivery or get help disassembling, moving, and reassembling equipment you depend on.",
+    image: "/home/redesign/delivery-van.png",
+    alt: "Illustration of a navy delivery van",
   },
 ] as const;
 
-export const aboutParagraphs = [
-  "We are two passionate mobility device service experts focused on putting independence back in the hands of Canadians.",
-  "We are committed to showing up when no one else can, whether that means a long-term care facility, a hospital, a home, or an airport.",
-  "With more than three years of experience assembling, servicing, and delivering mobility equipment across Southern Ontario, we bring a practical, client-focused approach to every call.",
-  "Our mission is simple: put independence back in the hands of Canadians, one repair at a time.",
-] as const;
-
-export const aboutHighlights = [
-  {
-    title: "Where we show up",
-    description:
-      "Long-term care facilities, hospitals, homes, and airports are all part of the environments we work in.",
-  },
-  {
-    title: "What we focus on",
-    description:
-      "Mobility equipment assembly, servicing, diagnostics, installation, delivery, and repair.",
-  },
-  {
-    title: "Why people call us",
-    description:
-      "Because the business is built around responsiveness, clarity, and helping when timing matters.",
-  },
-] as const;
-
-export const serviceSettings = [
-  "Long-term care facilities",
-  "Hospitals",
-  "Homes",
-  "Airports",
-] as const;
-
-/** Grouped, consolidated view of on-site work (replaces long flat lists). */
 export const serviceCatalog = [
   {
     id: "repairs" as const,

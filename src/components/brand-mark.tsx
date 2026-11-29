@@ -1,26 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import styles from "@/styles/site.module.css";
 
-type BrandMarkProps = {
-  tagline?: string;
-};
-
-export function BrandMark({ tagline }: BrandMarkProps) {
+export function BrandMark({ reversed = false }: { reversed?: boolean }) {
   return (
-    <Link aria-label="Mobility HQ home" className={styles.brandMark} href="/">
-      <span className={styles.brandBadge}>
-        <Image
-          alt="Mobility HQ brand mark"
-          height={72}
-          src="/brand/mark-navy-on-cream.jpg"
-          width={72}
-        />
-      </span>
-      <span className={styles.brandCopy}>
-        <strong className={styles.brandName}>Mobility HQ</strong>
-        {tagline ? <span className={styles.brandTag}>{tagline}</span> : null}
-      </span>
+    <Link className="brand" href="/" aria-label="Mobility HQ home">
+      <Image
+        src={reversed ? "/brand/mark-white.svg" : "/brand/mark-navy.svg"}
+        alt=""
+        width={44}
+        height={44}
+        loading={reversed ? "lazy" : "eager"}
+        unoptimized
+      />
+      <span>Mobility HQ</span>
     </Link>
   );
 }

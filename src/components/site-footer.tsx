@@ -1,44 +1,49 @@
-import { Container, Text } from "@radix-ui/themes";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
-import { contactDetails, navigation } from "@/content/site";
-import styles from "@/styles/site.module.css";
+import { navigation, resourceLinks, serviceLinks } from "@/content/navigation";
+import { contactDetails, positioning } from "@/content/site";
+import { audiences } from "@/content/guides";
 
 export function SiteFooter() {
+  const exploreLinks = navigation.filter(({ href }) => href !== "/services" && href !== "/contact");
+
   return (
-    <footer className={styles.footer}>
-      <Container size="4">
-        <div className={styles.footerShell}>
-          <div className={styles.footerLead}>
-            <BrandMark tagline="Diagnostics, repairs, installation, delivery" />
-            <Text as="p" className={styles.footerText} size="2">
-              On-site mobility equipment service across the Greater Toronto Area.
-              Call or email for diagnostics, repairs, installation, and delivery.
-            </Text>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <BrandMark reversed />
+            <p>{positioning}.</p>
+            <p>{contactDetails.area}.</p>
           </div>
-
-          <div className={styles.footerGroup}>
-            <nav aria-label="Footer" className={styles.footerNav}>
-              {navigation.map((item) => (
-                <Link className={styles.footerLink} href={item.href} key={item.href}>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className={styles.footerContact}>
-              <a className={styles.footerInfoLink} href={`mailto:${contactDetails.email}`}>
-                {contactDetails.email}
-              </a>
-              {contactDetails.phones.map((phone) => (
-                <a className={styles.footerInfoLink} href={phone.href} key={phone.href}>
-                  {phone.display}
-                </a>
-              ))}
-            </div>
+          <nav aria-label="Services" className="footer-links">
+            <Link className="footer-heading" href="/services">Services</Link>
+            {serviceLinks.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+          </nav>
+          <nav aria-label="Explore" className="footer-links">
+            <strong>Explore</strong>
+            {[...exploreLinks, ...resourceLinks].map(({ href, label }) => (
+              <Link key={href} href={href}>{label}</Link>
+            ))}
+          </nav>
+          <nav aria-label="Who we serve" className="footer-links">
+            <Link className="footer-heading" href="/for">Who we serve</Link>
+            {audiences.map(({ id, title }) => <Link key={id} href={`/for/${id}`}>{title}</Link>)}
+          </nav>
+          <div className="footer-links">
+            <Link className="footer-heading" href="/contact">Contact us</Link>
+            {contactDetails.phones.map((phone) => (
+              <a href={phone.href} key={phone.href}>{phone.display}</a>
+            ))}
+            <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+            <Link href="/contact#request">Request service</Link>
           </div>
         </div>
-      </Container>
+        <div className="footer-base">
+          <span>Mobility HQ · Ontario, Canada</span>
+          <Link href="/privacy">Privacy</Link>
+        </div>
+      </div>
     </footer>
   );
 }

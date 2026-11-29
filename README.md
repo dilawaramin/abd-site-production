@@ -25,3 +25,7 @@ The online form accepts one JPEG, PNG, or WebP up to 3 MB. A request goes to the
 Lead with on-site mobility equipment service, including evenings and weekends. Use plain, calm, specific language. Tell customers what information to share and what happens next. Use confirmed availability and business facts when updating copy.
 
 Service details and contact information live in `src/content/site.ts`. Equipment, service areas, audiences, FAQs, and illustrative work examples live in `src/content/guides.ts`. Photos under `public/home` and `public/about` are placeholders. Replace the references in `src/app/page.tsx`, `src/app/about/page.tsx`, and `src/content/guides.ts` when approved photos are available. Add reviews, names, certifications, insurance details, and references once verified and approved for publication.
+
+The photos in `public/home/services` are sourced from [VA News](https://news.va.gov/125337/pop-up-pit-stop-provides-wheelchair-repair/), [Tiia Monto on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hospital_bed.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized and displayed cropped), and [Mathias Reding on Unsplash](https://unsplash.com/photos/a-white-van-parked-on-the-side-of-the-road-OL84QWu3Ong).
+
+The homepage hero uses a [Movinglife ATTO Sport product image](https://movinglife.com/products/atto-sport-mobility-scooter), stored as `public/home/hero-mobility-scooter.jpg`.

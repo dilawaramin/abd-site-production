@@ -16,22 +16,22 @@ export const serviceCards = [
     id: "repairs",
     title: "Repairs & diagnostics",
     description: "Find out what’s wrong and get help with brakes, batteries, wheels, motors, and other equipment parts.",
-    image: "/home/redesign/wheel-repair.png",
-    alt: "Illustration of a wheelchair wheel and wrench",
+    image: "/home/services/wheelchair-repair.jpg",
+    alt: "Technician working on a manual wheelchair wheel beside a toolkit",
   },
   {
     id: "installation",
     title: "Installation & setup",
     description: "Get hospital beds, scooters, lift chairs, and bath and transfer aids assembled where you use them.",
-    image: "/home/redesign/adjustable-bed.png",
-    alt: "Illustration of an adjustable home care bed",
+    image: "/home/services/hospital-bed.jpg",
+    alt: "Adjustable hospital bed with raised side rails in a patient room",
   },
   {
     id: "delivery",
     title: "Delivery & moves",
     description: "Arrange delivery or get help disassembling, moving, and reassembling equipment you depend on.",
-    image: "/home/redesign/delivery-van.png",
-    alt: "Illustration of a navy delivery van",
+    image: "/home/services/cargo-van.jpg",
+    alt: "White cargo van parked beside a brick building",
   },
 ] as const;
 

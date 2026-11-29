@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
-            <BrandMark reversed />
+            <BrandMark />
             <p>{positioning}.</p>
             <p>{contactDetails.area}.</p>
           </div>

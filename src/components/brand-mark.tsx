@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function BrandMark({ reversed = false }: { reversed?: boolean }) {
+export function BrandMark() {
   return (
     <Link className="brand" href="/" aria-label="Mobility HQ home">
       <Image
-        src={reversed ? "/brand/mark-white.svg" : "/brand/mark-navy.svg"}
+        src="/brand/mark-white.svg"
         alt=""
         width={44}
         height={44}
-        loading={reversed ? "lazy" : "eager"}
+        loading="eager"
         unoptimized
       />
       <span>Mobility HQ</span>

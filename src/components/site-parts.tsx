@@ -22,7 +22,7 @@ export function RequestActions({ dark = false }: { dark?: boolean }) {
   );
 }
 
-type Photo = { src: string; alt: string; position?: string };
+type Photo = { src: string; alt: string; product?: boolean };
 
 export function Intro({
   eyebrow, title, description, photo, children,
@@ -42,13 +42,12 @@ export function Intro({
         {children}
       </div>
       {photo && (
-        <div className="intro-photo">
+        <div className={photo.product ? "intro-photo intro-photo--product" : "intro-photo"}>
           <Image
             src={photo.src}
             alt={photo.alt}
             fill
             sizes="(max-width: 760px) 95vw, (max-width: 1320px) 44vw, 580px"
-            style={{ objectPosition: photo.position }}
             preload
           />
         </div>
@@ -77,9 +76,9 @@ export function ServiceCards() {
       {serviceCards.map((service) => (
         <article className="card" key={service.id} id={service.id}>
           <Link className="card-link" href={`/services/${service.id}`}>
-            <div className="service-art" data-service={service.id}>
-              <Image src={service.image} alt={service.alt} width={1448} height={1086}
-                sizes="(max-width: 660px) 77vw, (max-width: 1020px) 32vw, 330px" />
+            <div className="service-photo">
+              <Image src={service.image} alt={service.alt} fill
+                sizes="(max-width: 576px) 94vw, (max-width: 760px) 46vw, (max-width: 1392px) 30vw, 415px" />
             </div>
             <div className="card-copy">
               <h3>{service.title}</h3>

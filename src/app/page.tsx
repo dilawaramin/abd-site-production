@@ -32,9 +32,9 @@ export default function Home() {
         title={<>Mobility service,<br /><em>at your door.</em></>}
         description="We repair, set up, and deliver wheelchairs, scooters, hospital beds, and other mobility equipment, with evening and weekend appointments."
         photo={{
-          src: "/home/hero-availability.jpg",
-          alt: "Person riding a mobility scooter along a wooded path",
-          position: "center 53%",
+          src: "/home/hero-mobility-scooter.jpg",
+          alt: "Graphite mobility scooter with red accents on a dark studio backdrop",
+          product: true,
         }}
       >
         <RequestActions dark />
